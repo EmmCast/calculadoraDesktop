@@ -8,7 +8,7 @@ import com.calculadora.Model.CalculadoraCientificaImpl;
 
 public class CalculadoraSumaTest  {
 	
-	private CalculadoraCientifica calculadora;
+    private CalculadoraCientifica calculadora;
 
     @BeforeEach
     void setUp() {
@@ -16,8 +16,14 @@ public class CalculadoraSumaTest  {
     }
 
     @Test
-    void debeSumarDosNumerosPositivos() {
-        double resultado = calculadora.sumar(2.0, 3.0);
+    void debeRestarDosNumerosPositivos() {
+        double resultado = calculadora.restar(8.0, 3.0);
         assertEquals(5.0, resultado, 0.001);
+    }
+
+    @Test
+    void debeRestarNumeroNegativo() {
+        double resultado = calculadora.restar(8.0, -2.0);
+        assertEquals(10.0, resultado, 0.001);
     }
 }
