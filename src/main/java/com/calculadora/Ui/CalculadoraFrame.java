@@ -15,30 +15,60 @@ import javax.swing.JTextField;
 import com.calculadora.Model.CalculadoraCientifica;
 import com.calculadora.Model.CalculadoraCientificaImpl;
 
-
+/**
+ * Ventana principal de la calculadora científica.
+ *
+ * Esta clase representa la interfaz gráfica de la aplicación
+ * de escritorio. Su función es recibir la entrada del usuario,
+ * invocar la lógica de negocio de la calculadora y mostrar
+ * el resultado en pantalla.
+ *
+ * La clase no realiza cálculos directamente; únicamente delega
+ * las operaciones a la implementación de la calculadora,
+ * manteniendo separada la interfaz de la lógica matemática.
+ *
+ * @version 1.0
+ */
 public class CalculadoraFrame extends JFrame {
 
-	private static final long serialVersionUID = 8751078466073338067L;
+    private static final long serialVersionUID = 8751078466073338067L;
 
+    /**
+     * Instancia de la lógica de la calculadora.
+     */
+    private final CalculadoraCientifica calculadora;
 
-	private final CalculadoraCientifica calculadora;
-
-
+    /**
+     * Campo de texto para el primer número.
+     */
     private JTextField txtNumero1;
 
-
+    /**
+     * Campo de texto para el segundo número.
+     */
     private JTextField txtNumero2;
 
-
+    /**
+     * Campo donde se muestra el resultado.
+     */
     private JTextField txtResultado;
 
-
+    /**
+     * Constructor principal.
+     *
+     * <p>Inicializa la lógica de negocio y arma los componentes visuales.</p>
+     */
     public CalculadoraFrame() {
         this.calculadora = new CalculadoraCientificaImpl();
         inicializarComponentes();
     }
 
- 
+    /**
+     * Construye y organiza los componentes visuales de la ventana.
+     *
+     * Se crea el título, los campos de captura, el área de resultado
+     * y los botones que ejecutan cada operación.
+     */
     private void inicializarComponentes() {
         setTitle("Calculadora Científica");
         setSize(500, 350);
@@ -87,6 +117,7 @@ public class CalculadoraFrame extends JFrame {
 
         add(panelBotones, BorderLayout.SOUTH);
 
+        // Cada botón delega la acción al método correspondiente.
         btnSumar.addActionListener(e -> ejecutarOperacionBinaria("sumar"));
         btnRestar.addActionListener(e -> ejecutarOperacionBinaria("restar"));
         btnMultiplicar.addActionListener(e -> ejecutarOperacionBinaria("multiplicar"));
@@ -95,7 +126,13 @@ public class CalculadoraFrame extends JFrame {
         btnExponencial.addActionListener(e -> ejecutarOperacionUnaria("exponencial"));
     }
 
-
+    /**
+     * Ejecuta operaciones que necesitan dos números.
+     *
+     * Este método se usa para suma, resta, multiplicación y división.
+     *
+     * @param operacion nombre de la operación a ejecutar
+     */
     private void ejecutarOperacionBinaria(String operacion) {
         try {
             double numero1 = Double.parseDouble(txtNumero1.getText());
@@ -128,7 +165,13 @@ public class CalculadoraFrame extends JFrame {
         }
     }
 
-
+    /**
+     * Ejecuta operaciones que solo requieren un número.
+     *
+     * Este método se usa para raíz cuadrada y exponencial.
+     *
+     * @param operacion nombre de la operación a ejecutar
+     */
     private void ejecutarOperacionUnaria(String operacion) {
         try {
             double numero1 = Double.parseDouble(txtNumero1.getText());
@@ -154,7 +197,11 @@ public class CalculadoraFrame extends JFrame {
         }
     }
 
-
+    /**
+     * Muestra un cuadro de diálogo con un mensaje de error.
+     *
+     * @param mensaje texto a mostrar
+     */
     private void mostrarError(String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, "Error", JOptionPane.ERROR_MESSAGE);
     }
